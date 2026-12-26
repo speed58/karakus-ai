@@ -1,0 +1,48 @@
+# Karakuş iOS uygulaması. Xcode projesini XcodeGen bu dosyadan oluşturur. Developer: KARAKUS · İ.K.S.X
+name: Karakus
+options:
+  bundleIdPrefix: com.karakus
+  deploymentTarget:
+    iOS: "15.0"
+  developmentLanguage: tr
+targets:
+  Karakus:
+    type: application
+    platform: iOS
+    sources:
+      - path: Karakus
+    info:
+      path: Karakus/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: tr
+        CFBundleDisplayName: Karakuş
+        CFBundleName: Karakus
+        CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
+        CFBundleExecutable: $(EXECUTABLE_NAME)
+        CFBundlePackageType: APPL
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIViewControllerBasedStatusBarAppearance: true
+        UILaunchScreen:
+          UIColorName: LaunchBg
+        NSMicrophoneUsageDescription: Karakuş sesli komutlarını duyabilmek için mikrofonu kullanır.
+        NSCameraUsageDescription: Karakuş karekod okumak ve ürünlerin fotoğrafını çekmek için kamerayı kullanır.
+        NSPhotoLibraryUsageDescription: Karakuş'a fotoğraf gönderebilmen için.
+        NSLocationWhenInUseUsageDescription: Yol tarifi ve yakındaki yerler için konumunu kullanır.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoadsInWebContent: true
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.karakus.asistan
+        PRODUCT_NAME: Karakus
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_BITCODE: NO

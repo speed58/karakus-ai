@@ -1,0 +1,26 @@
+// Karakuş iOS uygulaması. Developer: KARAKUS · İ.K.S.X
+import UIKit
+import AVFoundation
+
+@main
+final class AppDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+
+    func application(_ application: UIApplication,
+                     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        UserDefaults.standard.register(defaults: ["sunucu": WebViewController.varsayilanAdres])
+
+        // Konuşurken ses hoparlörden gelsin (yoksa mikrofon açıkken kulaklıktan kısık çıkar)
+        let oturum = AVAudioSession.sharedInstance()
+        try? oturum.setCategory(.playAndRecord, mode: .default,
+                                options: [.defaultToSpeaker, .allowBluetooth, .allowBluetoothA2DP])
+        try? oturum.setActive(true)
+
+        let w = UIWindow(frame: UIScreen.main.bounds)
+        w.backgroundColor = WebViewController.lacivert
+        w.rootViewController = WebViewController()
+        w.makeKeyAndVisible()
+        window = w
+        return true
+    }
+}
