@@ -1,4 +1,4 @@
-# GitHub'ın bulut Mac'inde Karakuş'u derler ve imzasız Karakus.ipa üretir. İmzayı Sideloadly atar.
+# GitHub'ın bulut Mac'inde Karakuş'u derler, imzasız Karakus.ipa ve AltStore kaynağını yayınlar.
 name: Karakuş iOS uygulaması
 on:
   workflow_dispatch:
@@ -6,6 +6,9 @@ on:
     branches: [main]
 permissions:
   contents: write
+env:
+  SURUM: 1.0.${{ github.run_number }}
+  YAPI: ${{ github.run_number }}
 jobs:
   ipa:
     runs-on: macos-15
@@ -20,7 +23,8 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild -project Karakus.xcodeproj -target Karakus -configuration Release -sdk iphoneos \
-            SYMROOT="$PWD/build" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tail -n 60
+            SYMROOT="$PWD/build" MARKETING_VERSION="$SURUM" CURRENT_PROJECT_VERSION="$YAPI" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tail -n 60
       - name: IPA paketle
         run: |
           test -d build/Release-iphoneos/Karakus.app
@@ -28,14 +32,24 @@ jobs:
           cp -R build/Release-iphoneos/Karakus.app Payload/
           zip -qry Karakus.ipa Payload
           ls -lh Karakus.ipa
+      - name: AltStore kaynağını oluştur
+        run: |
+          python3 .github/scripts/altstore.py Payload/Karakus.app/Info.plist Karakus.ipa "$SURUM" "$YAPI" "$(git log -1 --pretty=%s)" > altstore.json
+          python3 -c "import json; d=json.load(open('altstore.json')); v=d['apps'][0]['versions'][0]; print(v['version'], v['buildVersion'], v['size'])"
       - uses: actions/upload-artifact@v4
         with:
           name: Karakus-ipa
-          path: Karakus.ipa
+          path: |
+            Karakus.ipa
+            altstore.json
           retention-days: 30
-      - name: Releases sayfasına koy (doğrudan .ipa indirmek için)
+      - name: Yayınla (sürüm ve son derleme)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete son -y --cleanup-tag 2>/dev/null || true
-          gh release create son Karakus.ipa --title "Karakuş iOS (son derleme)" --notes "Windows'ta Sideloadly ile yükle. Adımlar BENIOKU.md içinde." --target "$GITHUB_SHA"
+          NOT="$(git log -1 --pretty=%s)"
+          if gh release view "v$SURUM" >/dev/null 2>&1; then gh release upload "v$SURUM" Karakus.ipa --clobber
+          else gh release create "v$SURUM" Karakus.ipa --title "Karakuş iOS $SURUM" --notes "$NOT" --target "$GITHUB_SHA"; fi
+          if gh release view son >/dev/null 2>&1; then gh release upload son Karakus.ipa altstore.json --clobber
+          else gh release create son Karakus.ipa altstore.json --title "Karakuş iOS (son derleme)" --notes "Windows'ta Sideloadly ya da AltStore ile yükle. Adımlar BENIOKU.md içinde." --target "$GITHUB_SHA"; fi
+          gh release edit son --notes "Son sürüm: $SURUM. $NOT. Windows'ta Sideloadly ya da AltStore ile yükle; adımlar BENIOKU.md içinde."

@@ -8,7 +8,8 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        UserDefaults.standard.register(defaults: ["sunucu": WebViewController.varsayilanAdres])
+        UserDefaults.standard.register(defaults: ["sunucu": WebViewController.varsayilanAdres, "guncellemeDenetle": true])
+        UserDefaults.standard.set("\(Guncelleyici.buSurum) (\(Guncelleyici.buYapi))", forKey: "surum") // iPhone Ayarlar > Karakuş > Sürüm
 
         // Konuşurken ses hoparlörden gelsin (yoksa mikrofon açıkken kulaklıktan kısık çıkar)
         let oturum = AVAudioSession.sharedInstance()

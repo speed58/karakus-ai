@@ -30,6 +30,34 @@
 			<key>Type</key>
 			<string>PSTextFieldSpecifier</string>
 		</dict>
+		<dict>
+			<key>FooterText</key>
+			<string>Açılışta ve en fazla 3 saatte bir yeni sürüm olup olmadığına bakar. Varsa AltStore ile tek dokunuşla kurulur.</string>
+			<key>Title</key>
+			<string>Güncelleme</string>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+		</dict>
+		<dict>
+			<key>DefaultValue</key>
+			<true/>
+			<key>Key</key>
+			<string>guncellemeDenetle</string>
+			<key>Title</key>
+			<string>Güncellemeleri denetle</string>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+		</dict>
+		<dict>
+			<key>DefaultValue</key>
+			<string></string>
+			<key>Key</key>
+			<string>surum</string>
+			<key>Title</key>
+			<string>Sürüm</string>
+			<key>Type</key>
+			<string>PSTitleValueSpecifier</string>
+		</dict>
 	</array>
 	<key>StringsTable</key>
 	<string>Root</string>

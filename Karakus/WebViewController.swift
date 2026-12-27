@@ -49,9 +49,16 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
                                                name: UIApplication.willEnterForegroundNotification, object: nil)
     }
 
+    private var ilkGorunus = true
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if ilkGorunus { ilkGorunus = false; DispatchQueue.main.asyncAfter(deadline: .now() + 3) { Guncelleyici.denetle(self) } }
+    }
+
     @objc private func onaGeldi() {
         // Ayarlar'da adres değiştiyse ya da sayfa boşsa yeniden aç
         if web.url == nil || acilanAdres?.host != adres.host { ac() }
+        Guncelleyici.denetle(self)
     }
 
     private func ac() {

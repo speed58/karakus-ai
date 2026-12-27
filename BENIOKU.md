@@ -29,8 +29,29 @@ Depo gizli (private) olursa GitHub ayda sınırlı ücretsiz Mac süresi veriyor
 
 **7 gün kuralı:** Ücretsiz Apple ID ile yüklenen uygulama 7 gün sonra açılmaz. Telefonu bağlayıp Sideloadly ile aynı `Karakus.ipa`'yı yeniden yükle. Ücretsiz Apple ID ile aynı anda en fazla 3 uygulama yüklenebilir. Ücretli Apple Developer hesabıyla (yıllık 99 dolar) yüklenen uygulama 1 yıl çalışır.
 
+## 3. Güncellemeler (isteğe bağlı: AltStore ile tek dokunuş)
+
+- **Karakuş'un kendisi** (sunucudaki özellikler) her açılışta kendiliğinden güncellenir; bir şey yapman gerekmez.
+- **iPhone uygulaması** her derlemede yeni bir sürüm numarası alır (1.0.3, 1.0.4 …). Uygulama açılışta yeni sürüm var mı diye bakar, varsa "Karakuş güncellemesi" penceresi çıkar.
+  - **AltStore kuruluysa** "Güncelle"ye basınca AltStore yeni sürümü indirip kurar. AltStore ayrıca 7 günlük süreyi, bilgisayarındaki AltServer açıkken ve aynı Wi-Fi'dayken arka planda kendiliğinden yeniler.
+  - **AltStore yoksa** indirme sayfası açılır; yeni `Karakus.ipa`'yı Sideloadly ile yüklersin.
+
+AltStore'u kurmak için (bir kez):
+1. Windows'a iTunes ve iCloud'u Apple'ın sitesinden kur (Microsoft Store sürümü değil).
+2. altstore.io adresinden Windows için **AltServer**'ı indirip kur ve çalıştır (saatin yanındaki simgeler arasında durur).
+3. iPhone'u kabloyla bağla. iTunes'ta telefonu seç, **Bu iPhone ile Wi-Fi üzerinden eşzamanla** kutusunu işaretle, Uygula'ya bas.
+4. AltServer simgesine bas → **Install AltStore** → telefonunu seç → Apple ID ve şifreni gir.
+5. iPhone'da Ayarlar → Genel → VPN ve Aygıt Yönetimi → Apple ID'ne **Güven**.
+6. Sideloadly ile yüklediğin Karakuş varsa sil (AltStore kendi kopyasını kurar).
+7. iPhone'da Safari'yi aç ve şu adresi yapıştır:
+   `altstore://source?url=https%3A%2F%2Fgithub.com%2Fspeed58%2Fkarakus-ai%2Freleases%2Fdownload%2Fson%2Faltstore.json`
+   AltStore açılıp Karakuş kaynağını ekler. Kaynaktan Karakuş'u **Ücretsiz/Free** düğmesiyle kur.
+
+Not: Güncelleme denetimi ve AltStore'un dosyayı indirebilmesi için GitHub deposunun herkese açık (public) olması gerekir.
+
 ## Ayarlar
 
+- **Güncelleme denetimi ve sürüm:** iPhone Ayarlar → Karakuş → Güncelleme.
 - **Sunucu adresi:** iPhone Ayarlar → Karakuş → Sunucu. Varsayılanı `https://karakus-ai.duckdns.org`. Değiştirince uygulamayı kapatıp aç.
 - **Alarmlar:** iPhone, web bildirimlerini uygulamanın içinde göndermiyor. Alarmlar için Karakuş Ayarlar'daki **"Saat uygulamasına gerçek alarm kur"** kısayolunu kur; alarmlar iPhone'un Saat uygulamasına kurulur.
 - **WhatsApp, SMS, uygulama açma:** Karakuş'un iPhone kısayolları uygulamada da aynı şekilde çalışır.

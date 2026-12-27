@@ -35,6 +35,7 @@ targets:
         NSAppTransportSecurity:
           NSAllowsArbitraryLoadsInWebContent: true
         ITSAppUsesNonExemptEncryption: false
+        LSApplicationQueriesSchemes: [altstore, altstore-classic]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.karakus.asistan
