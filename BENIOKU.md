@@ -12,7 +12,7 @@ iPhone uygulaması yalnızca Mac'te derlenebilir. Mac'in yoksa GitHub'ın bulut 
 2. Açılan sayfada **uploading an existing file** bağlantısına bas. Bu paketin içindeki her şeyi (`.github` klasörü dahil) pencereye sürükle, **Commit changes**'e bas.
    - `.github` klasörü yüklenmediyse: **Actions** sekmesi → **set up a workflow yourself** → `.github/workflows/ios.yml` dosyasının içeriğini yapıştır → **Commit changes**.
 3. **Actions** sekmesine geç, soldan **Karakuş iOS uygulaması**'nı seç, **Run workflow**'a bas.
-4. Yaklaşık 5 dakika sonra yeşil tik çıkar. Çalışmaya tıkla, alttaki **Artifacts** bölümünden **Karakus-ipa**'yı indir. İndirdiğin zip'in içinde `Karakus.ipa` var.
+4. Yaklaşık 5 dakika sonra yeşil tik çıkar. `Karakus.ipa` deponun **Releases** bölümüne (sağ taraftaki "Karakuş iOS (son derleme)") konur, oradan doğrudan indir. Aynı dosya çalışmanın **Artifacts** bölümünde de zip içinde durur.
 
 Depo gizli (private) olursa GitHub ayda sınırlı ücretsiz Mac süresi veriyor; bir derleme bunun küçük bir kısmını kullanır.
 

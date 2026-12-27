@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+permissions:
+  contents: write
 jobs:
   ipa:
     runs-on: macos-15
@@ -31,3 +33,9 @@ jobs:
           name: Karakus-ipa
           path: Karakus.ipa
           retention-days: 30
+      - name: Releases sayfasına koy (doğrudan .ipa indirmek için)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete son -y --cleanup-tag 2>/dev/null || true
+          gh release create son Karakus.ipa --title "Karakuş iOS (son derleme)" --notes "Windows'ta Sideloadly ile yükle. Adımlar BENIOKU.md içinde." --target "$GITHUB_SHA"
