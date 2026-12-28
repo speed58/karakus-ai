@@ -20,5 +20,5 @@ jobs:
           P
           ls -l deneme.shortcut
           set +e
-          timeout 120 shortcuts sign --mode anyone --input deneme.shortcut --output imzali.shortcut; echo "cikis kodu: $?"
+          perl -e "alarm 120; exec @ARGV" shortcuts sign --mode anyone --input deneme.shortcut --output imzali.shortcut; echo "cikis kodu: $?"
           ls -l imzali.shortcut 2>&1; head -c 4 imzali.shortcut 2>/dev/null | xxd
