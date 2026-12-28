@@ -1,0 +1,24 @@
+name: Kısayol imza denemesi
+on:
+  push:
+    branches: [kisayol-deneme]
+jobs:
+  dene:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - name: Basit kısayol oluştur ve imzala
+        run: |
+          sw_vers
+          which shortcuts || { echo "shortcuts komutu yok"; exit 0; }
+          python3 - <<'P'
+          import plistlib
+          wf = {"WFWorkflowMinimumClientVersion": 900, "WFWorkflowClientVersion": "2302.0.4", "WFWorkflowIcon": {"WFWorkflowIconStartColor": 463140863, "WFWorkflowIconGlyphNumber": 59511},
+                "WFWorkflowInputContentItemClasses": ["WFStringContentItem"], "WFWorkflowTypes": [], "WFWorkflowImportQuestions": [],
+                "WFWorkflowActions": [{"WFWorkflowActionIdentifier": "is.workflow.actions.comment", "WFWorkflowActionParameters": {"WFCommentActionText": "Karakus deneme"}}]}
+          plistlib.dump(wf, open("deneme.shortcut", "wb"), fmt=plistlib.FMT_BINARY)
+          P
+          ls -l deneme.shortcut
+          set +e
+          timeout 120 shortcuts sign --mode anyone --input deneme.shortcut --output imzali.shortcut; echo "cikis kodu: $?"
+          ls -l imzali.shortcut 2>&1; head -c 4 imzali.shortcut 2>/dev/null | xxd
