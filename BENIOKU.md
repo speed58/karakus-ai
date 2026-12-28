@@ -32,8 +32,8 @@ Depo gizli (private) olursa GitHub ayda sınırlı ücretsiz Mac süresi veriyor
 ## 3. Güncellemeler (isteğe bağlı: AltStore ile tek dokunuş)
 
 - **Karakuş'un kendisi** (sunucudaki özellikler) her açılışta kendiliğinden güncellenir; bir şey yapman gerekmez.
-- **iPhone uygulaması** her derlemede yeni bir sürüm numarası alır (1.0.3, 1.0.4 …). Uygulama açılışta yeni sürüm var mı diye bakar, varsa "Karakuş güncellemesi" penceresi çıkar.
-  - **AltStore kuruluysa** "Güncelle"ye basınca AltStore yeni sürümü indirip kurar. AltStore ayrıca 7 günlük süreyi, bilgisayarındaki AltServer açıkken ve aynı Wi-Fi'dayken arka planda kendiliğinden yeniler.
+- **iPhone uygulaması** her derlemede yeni bir sürüm numarası alır (1.0.3, 1.0.4 …). Uygulama açılışta ve en fazla 30 dakikada bir yeni sürüm var mı diye bakar.
+  - **AltStore kuruluysa** yeni sürüm sormadan AltStore'a kurdurulur (iPhone Ayarlar → Karakuş → "Sormadan güncelle" kapatılırsa önce sorar). AltStore ayrıca 7 günlük süreyi, bilgisayarındaki AltServer açıkken ve aynı Wi-Fi'dayken arka planda kendiliğinden yeniler.
   - **AltStore yoksa** indirme sayfası açılır; yeni `Karakus.ipa`'yı Sideloadly ile yüklersin.
 
 AltStore'u kurmak için (bir kez):

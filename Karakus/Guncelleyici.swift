@@ -13,10 +13,10 @@ enum Guncelleyici {
     static var buSurum: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?" }
     static var buYapi: Int { Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "") ?? 0 }
 
-    /// Açılışta ve uygulamaya her dönüşte çağrılır; en fazla 3 saatte bir sunucuya bakar.
+    /// Açılışta ve uygulamaya her dönüşte çağrılır; en fazla 30 dakikada bir sunucuya bakar.
     static func denetle(_ vc: UIViewController) {
         guard UserDefaults.standard.bool(forKey: "guncellemeDenetle") else { return }
-        guard !denetleniyor, !soruluyor, Date().timeIntervalSince(sonDenetim) > 3 * 3600 else { return }
+        guard !denetleniyor, !soruluyor, Date().timeIntervalSince(sonDenetim) > 30 * 60 else { return }
         denetleniyor = true
         let istek = URLRequest(url: kaynak, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
         URLSession.shared.dataTask(with: istek) { veri, yanit, _ in
@@ -31,6 +31,10 @@ enum Guncelleyici {
                       let indir = (v["downloadURL"] as? String).flatMap({ URL(string: $0) }) else { return }
                 sonDenetim = Date()
                 guard yapi > buYapi else { return }
+                // "Sormadan güncelle" açıksa ve AltStore kuruluysa yeni sürüm doğrudan AltStore'a kurdurulur
+                if UserDefaults.standard.bool(forKey: "sormadanGuncelle"), altstoreAdresi(indir) != nil {
+                    yukle(vc, indir: indir); return
+                }
                 sor(vc, surum: surum, notlar: v["localizedDescription"] as? String ?? "", indir: indir)
             }
         }.resume()
@@ -48,13 +52,7 @@ enum Guncelleyici {
 
     /// AltStore kuruluysa yeni sürümü doğrudan ona kurdurur; değilse indirme sayfasını açar.
     private static func yukle(_ vc: UIViewController, indir: URL) {
-        let e = indir.absoluteString.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? ""
-        for sema in ["altstore-classic", "altstore"] {
-            if let u = URL(string: "\(sema)://install?url=\(e)"), UIApplication.shared.canOpenURL(u) {
-                UIApplication.shared.open(u)
-                return
-            }
-        }
+        if let u = altstoreAdresi(indir) { UIApplication.shared.open(u); return }
         let a = UIAlertController(title: "AltStore kurulu değil",
                                   message: "Yeni sürümü indirip bilgisayarda Sideloadly ile yükle. Bir dahaki sefere tek dokunuşla güncellemek için AltStore'u kur (adımlar BENIOKU.md içinde).",
                                   preferredStyle: .alert)
@@ -66,6 +64,15 @@ enum Guncelleyici {
             ustteki(vc).present(s, animated: true)
         })
         ustteki(vc).present(a, animated: true)
+    }
+
+    /// AltStore kuruluysa yeni sürümü kurduracak adres, değilse nil
+    private static func altstoreAdresi(_ indir: URL) -> URL? {
+        let e = indir.absoluteString.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? ""
+        for sema in ["altstore-classic", "altstore"] {
+            if let u = URL(string: "\(sema)://install?url=\(e)"), UIApplication.shared.canOpenURL(u) { return u }
+        }
+        return nil
     }
 
     private static func ustteki(_ vc: UIViewController) -> UIViewController {

@@ -32,7 +32,7 @@
 		</dict>
 		<dict>
 			<key>FooterText</key>
-			<string>Açılışta ve en fazla 3 saatte bir yeni sürüm olup olmadığına bakar. Varsa AltStore ile tek dokunuşla kurulur.</string>
+			<string>Açılışta ve en fazla 30 dakikada bir yeni sürüme bakar. "Sormadan güncelle" açıksa ve AltStore kuruluysa yeni sürüm doğrudan AltStore'a kurdurulur.</string>
 			<key>Title</key>
 			<string>Güncelleme</string>
 			<key>Type</key>
@@ -45,6 +45,16 @@
 			<string>guncellemeDenetle</string>
 			<key>Title</key>
 			<string>Güncellemeleri denetle</string>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+		</dict>
+		<dict>
+			<key>DefaultValue</key>
+			<true/>
+			<key>Key</key>
+			<string>sormadanGuncelle</string>
+			<key>Title</key>
+			<string>Sormadan güncelle</string>
 			<key>Type</key>
 			<string>PSToggleSwitchSpecifier</string>
 		</dict>
