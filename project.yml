@@ -36,6 +36,9 @@ targets:
           NSAllowsArbitraryLoadsInWebContent: true
         ITSAppUsesNonExemptEncryption: false
         LSApplicationQueriesSchemes: [altstore, altstore-classic]
+        CFBundleURLTypes:
+          - CFBundleURLName: com.karakus.asistan
+            CFBundleURLSchemes: [karakus]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.karakus.asistan

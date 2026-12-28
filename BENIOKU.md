@@ -54,7 +54,7 @@ Not: Güncelleme denetimi ve AltStore'un dosyayı indirebilmesi için GitHub dep
 - **Güncelleme denetimi ve sürüm:** iPhone Ayarlar → Karakuş → Güncelleme.
 - **Sunucu adresi:** iPhone Ayarlar → Karakuş → Sunucu. Varsayılanı `https://karakus-ai.duckdns.org`. Değiştirince uygulamayı kapatıp aç.
 - **Alarmlar:** iPhone, web bildirimlerini uygulamanın içinde göndermiyor. Alarmlar için Karakuş Ayarlar'daki **"Saat uygulamasına gerçek alarm kur"** kısayolunu kur; alarmlar iPhone'un Saat uygulamasına kurulur.
-- **WhatsApp, SMS, uygulama açma:** Karakuş'un iPhone kısayolları uygulamada da aynı şekilde çalışır.
+- **WhatsApp, SMS, uygulama açma:** Karakuş'un iPhone kısayolları uygulamada da çalışır. Uygulamada "Kısayollar'da açılsın mı?" sorusu çıkmaz ve kısayol bitince Karakuş'a kendiliğinden dönülür. Kısayolların bir kez elle kurulması gerekir (iPhone, uygulamaların kısayol oluşturmasına izin vermiyor).
 
 ## Güncelleme
 

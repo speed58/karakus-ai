@@ -24,4 +24,9 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         window = w
         return true
     }
+
+    /// Kısayol bitince karakus:// adresiyle Karakuş'a dönülür; uygulama öne gelir, başka bir şey yapmak gerekmez.
+    func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey: Any] = [:]) -> Bool {
+        url.scheme?.lowercased() == "karakus"
+    }
 }
